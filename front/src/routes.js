@@ -5,6 +5,7 @@ import Switch from "react-switch";
 import App from './App';
 import { PaginaLogin } from './componentes/Pagina-Login/PaginaLogin';
 import { PaginaSquad } from './componentes/Pagina-Squad/PaginaSquad';
+import { PaginaMontagem } from './componentes/Pagina-Montagem/PaginaMontagem';
 
 
 export default function Rotas(){
@@ -12,6 +13,7 @@ export default function Rotas(){
         <BrowserRouter>
             <Routes>
                 <Route path ='/' element={<PaginaLogin/>}/>    
+                <Route path ='/criar-squad' element={<PaginaMontagem/>}/>           
                 <Route path ='/squads' element={<PaginaSquad/>}/>           
        
      
