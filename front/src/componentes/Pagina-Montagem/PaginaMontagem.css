@@ -11,3 +11,14 @@
     grid-gap: 24px;
     list-style: none;
 }
+
+.tabela{
+    width: 100%;
+    max-width: 1180px;
+    padding: 0 30px;
+    margin: 32px auto;
+}
+
+.tabela tr{
+    list-style: none;
+}

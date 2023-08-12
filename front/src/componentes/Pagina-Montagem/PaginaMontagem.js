@@ -29,7 +29,7 @@ export const PaginaMontagem = () =>{
             nome: 'Maldini',
             preco: 5,
             imagem: '/imagens/messi_resized.webp'
-        },
+        }/*,
         {
             id: 1,
             nome: 'Messi',
@@ -53,7 +53,7 @@ export const PaginaMontagem = () =>{
             nome: 'Maldini',
             preco: 5,
             imagem: '/imagens/messi_resized.webp'
-        }
+        }*/
     
     ];
 
@@ -85,6 +85,63 @@ export const PaginaMontagem = () =>{
                     </li>   
             ))}                    
             </ul>
+
+            <table border="1" className='tabela'>
+    <tr>
+            
+        <td>5
+            <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
+        </td>
+
+        {
+            jogadores.map( jogador=>(
+
+                <td  key= {jogador.id}>
+                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                        <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
+                    </button>
+                </td>
+            ))
+        }
+
+    </tr>
+
+    <tr>
+
+        <td>4
+            <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
+        </td>
+
+        {
+            jogadores.map( jogador=>(
+
+                <td  key= {jogador.id}>
+                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                        <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
+                    </button>
+                </td>
+            ))
+        }
+    </tr>
+    
+    <tr>
+        <td>3
+                <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
+            </td>
+
+            {
+                jogadores.map( jogador=>(
+
+                    <td  key= {jogador.id}>
+                        <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                            <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
+                        </button>
+                    </td>
+                ))
+            }
+   
+    </tr>
+</table>
 
         </div>
             
