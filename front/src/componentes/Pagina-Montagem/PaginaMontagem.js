@@ -64,10 +64,19 @@ export const PaginaMontagem = () =>{
     const [botaoAtivo3, ativarBotao3] = useState('0');
 
 
-    function marcarBotao( botao_id){
+    function marcarBotao(num_linha, botao_id){
        // alert(id)
       // setStyle('botao-pressionado')
-        ativarBotao(botao_id);
+
+        if(num_linha ===1)
+            ativarBotao(botao_id);
+
+        else  if(num_linha ===2)
+            ativarBotao2(botao_id);
+
+        else
+            ativarBotao3(botao_id);
+
     }
 
     return (
@@ -93,7 +102,7 @@ export const PaginaMontagem = () =>{
 
                                 <td  key= {jogador.id}>
                                    
-                                    <button key={`1_${jogador.id}`} onClick={()=> marcarBotao(`1_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `1_${jogador.id}`) ? 'red' : 'green'}}>
+                                    <button key={`1_${jogador.id}`} onClick={()=> marcarBotao(1, `1_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `1_${jogador.id}`) ? 'red' : 'green'}}>
                                         <img src={jogador.imagem} alt="..."/>
                                     </button>
 
@@ -113,7 +122,7 @@ export const PaginaMontagem = () =>{
                             jogadores.map( jogador=>(
 
                                 <td  key= {jogador.id}>
-                                   <button key={`2_${jogador.id}`} onClick={()=> marcarBotao(`2_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `2_${jogador.id}`) ? 'red' : 'green'}}>
+                                   <button key={`2_${jogador.id}`} onClick={()=> marcarBotao(2, `2_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo2 == `2_${jogador.id}`) ? 'red' : 'green'}}>
                                         <img src={jogador.imagem} alt="..."/>
                                     </button>
 
@@ -131,7 +140,7 @@ export const PaginaMontagem = () =>{
                                 jogadores.map( jogador=>(
 
                                     <td  key= {jogador.id}>
-                                        <button key={`3_${jogador.id}`} onClick={()=> marcarBotao(`3_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `3_${jogador.id}`) ? 'red' : 'green'}}>
+                                        <button key={`3_${jogador.id}`} onClick={()=> marcarBotao(3, `3_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo3 == `3_${jogador.id}`) ? 'red' : 'green'}}>
                                             <img src={jogador.imagem} alt="..."/>
                                         </button>
 
