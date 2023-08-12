@@ -32,12 +32,12 @@
   }
   
 .tabela button:hover {background-color: #3e8e41}
-  /*
+  
 .tabela button:focus {
     background-color: #0c520f;
     box-shadow: 0 5px rgb(39, 31, 31);
     transform: translateY(4px);
-  }*/
+  }
 
 
 .special{

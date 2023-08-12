@@ -58,11 +58,16 @@ export const PaginaMontagem = () =>{
     
     ];
 
-    const [style, setStyle] = useState('button');
+    const [style, setStyle] = useState('botao-pressionado');
+    const [botaoAtivo, ativarBotao] = useState('0');
+    const [botaoAtivo2, ativarBotao2] = useState('0');
+    const [botaoAtivo3, ativarBotao3] = useState('0');
 
-    function marcarBotao(){
+
+    function marcarBotao( botao_id){
        // alert(id)
-        setStyle('botao-pressionado')
+      // setStyle('botao-pressionado')
+        ativarBotao(botao_id);
     }
 
     return (
@@ -84,9 +89,11 @@ export const PaginaMontagem = () =>{
                         {
                             jogadores.map( jogador=>(
 
+                                
+
                                 <td  key= {jogador.id}>
-                                    
-                                    <button className ="button" key={jogador.id} onClick={()=> marcarBotao()}>
+                                   
+                                    <button key={`1_${jogador.id}`} onClick={()=> marcarBotao(`1_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `1_${jogador.id}`) ? 'red' : 'green'}}>
                                         <img src={jogador.imagem} alt="..."/>
                                     </button>
 
@@ -106,9 +113,10 @@ export const PaginaMontagem = () =>{
                             jogadores.map( jogador=>(
 
                                 <td  key= {jogador.id}>
-                                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                                   <button key={`2_${jogador.id}`} onClick={()=> marcarBotao(`2_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `2_${jogador.id}`) ? 'red' : 'green'}}>
                                         <img src={jogador.imagem} alt="..."/>
                                     </button>
+
                                 </td>
                             ))
                         }
@@ -123,9 +131,10 @@ export const PaginaMontagem = () =>{
                                 jogadores.map( jogador=>(
 
                                     <td  key= {jogador.id}>
-                                        <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                                        <button key={`3_${jogador.id}`} onClick={()=> marcarBotao(`3_${jogador.id}`)} style={{  backgroundColor : (botaoAtivo == `3_${jogador.id}`) ? 'red' : 'green'}}>
                                             <img src={jogador.imagem} alt="..."/>
                                         </button>
+
                                     </td>
                                 ))
                             }
