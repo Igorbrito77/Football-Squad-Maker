@@ -1,24 +1,53 @@
-.montagem-squad-container{
-    width: 100%;
-    max-width: 1180px;
-    padding: 0 30px;
-    margin: 32px auto;
-}
+.montagem-squad-container h1{
 
-.montagem-squad-container ul{
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-gap: 24px;
-    list-style: none;
+    font-size: 50px;
+    color: green;
+    margin: 20px auto;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
 }
 
 .tabela{
     width: 100%;
     max-width: 1180px;
     padding: 0 30px;
-    margin: 32px auto;
+    margin: 20px auto;
 }
 
 .tabela tr{
     list-style: none;
 }
+
+.tabela button {
+    padding: 15px 25px;
+    font-size: 24px;
+    text-align: center;
+    cursor: pointer;
+    outline: none;
+    color: #fff;
+    background-color: #04AA6D;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 9px #999;
+  }
+  
+.tabela button:hover {background-color: #3e8e41}
+  /*
+.tabela button:focus {
+    background-color: #0c520f;
+    box-shadow: 0 5px rgb(39, 31, 31);
+    transform: translateY(4px);
+  }*/
+
+
+.special{
+    background-color: aqua;
+}
+
+.botao-pressionado{
+
+    background-color: red;
+    box-shadow: 0 5px rgb(39, 31, 31);
+    transform: translateY(4px);
+  }
+  

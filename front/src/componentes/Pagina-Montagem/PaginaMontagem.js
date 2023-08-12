@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Cabecalho from '../Cabecalho';
 import './PaginaMontagem.css';
 
@@ -13,19 +14,19 @@ export const PaginaMontagem = () =>{
             imagem: '/imagens/messi_resized.webp'
         },
         {
-            id: 1,
+            id: 2,
             nome: 'C.Ronaldo',
             preco: 5,
             imagem: '/imagens/messi_resized.webp'
         },
         {
-            id: 1,
+            id: 3,
             nome: 'Romário',
             preco: 5,
             imagem: '/imagens/messi_resized.webp'
         },
         {
-            id: 1,
+            id: 4,
             nome: 'Maldini',
             preco: 5,
             imagem: '/imagens/messi_resized.webp'
@@ -57,6 +58,12 @@ export const PaginaMontagem = () =>{
     
     ];
 
+    const [style, setStyle] = useState('button');
+
+    function marcarBotao(){
+       // alert(id)
+        setStyle('botao-pressionado')
+    }
 
     return (
         <div>
@@ -64,86 +71,70 @@ export const PaginaMontagem = () =>{
 
             <div className = "montagem-squad-container">
             
-            <h1>Monte seu Squad com R$10</h1>
+                <h1>Monte seu Squad com R$10</h1>
 
-            <ul>
-            {  jogadores.map(jogador =>(
+                <table border="1" className='tabela'>
 
-                    <li key= {jogador.id}>
+                    <tr>
+                            
+                        <td>
+                            <img src='/imagens/10.png' alt="..."/>
+                        </td>
 
-                        <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
-                                
-                        <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
+                        {
+                            jogadores.map( jogador=>(
+
+                                <td  key= {jogador.id}>
+                                    
+                                    <button className ="button" key={jogador.id} onClick={()=> marcarBotao()}>
+                                        <img src={jogador.imagem} alt="..."/>
+                                    </button>
+
+                                   
+                                </td>
+                            ))
+                        }
+                    </tr>
+
+                    <tr>
+
+                        <td>
+                            <img src='/imagens/10.png' alt="..."/>
+                        </td>
+
+                        {
+                            jogadores.map( jogador=>(
+
+                                <td  key= {jogador.id}>
+                                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                                        <img src={jogador.imagem} alt="..."/>
+                                    </button>
+                                </td>
+                            ))
+                        }
+                    </tr>
                     
-                            <p>{jogador.nome}</p>
-                                                
-                            {/* <strong>{Intl.NumberFormat('pt-BR', {style : 'currency', currency: 'BRL'}).format(jogador.preco)}</strong> */}
-                            <strong>R$ {jogador.preco}</strong>
-                        
-                        </button>
+                    <tr>
+                        <td>
+                                <img src='/imagens/10.png' alt="..."/>
+                            </td>
 
-                    </li>   
-            ))}                    
-            </ul>
+                            {
+                                jogadores.map( jogador=>(
 
-            <table border="1" className='tabela'>
-    <tr>
-            
-        <td>5
-            <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
-        </td>
+                                    <td  key= {jogador.id}>
+                                        <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
+                                            <img src={jogador.imagem} alt="..."/>
+                                        </button>
+                                    </td>
+                                ))
+                            }
+                
+                    </tr>
 
-        {
-            jogadores.map( jogador=>(
+                </table>
 
-                <td  key= {jogador.id}>
-                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
-                        <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
-                    </button>
-                </td>
-            ))
-        }
-
-    </tr>
-
-    <tr>
-
-        <td>4
-            <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
-        </td>
-
-        {
-            jogadores.map( jogador=>(
-
-                <td  key= {jogador.id}>
-                    <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
-                        <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
-                    </button>
-                </td>
-            ))
-        }
-    </tr>
-    
-    <tr>
-        <td>3
-                <img src='/imagens/10.png' alt="O banner principal da página do Organo"/>
-            </td>
-
-            {
-                jogadores.map( jogador=>(
-
-                    <td  key= {jogador.id}>
-                        <button className = "button" /* onClick={()=> handleProduct(jogador.id)}*/>
-                            <img src={jogador.imagem} alt="O banner principal da página do Organo"/>
-                        </button>
-                    </td>
-                ))
-            }
-   
-    </tr>
-</table>
-
-        </div>
+            </div>
             
         </div>
     );

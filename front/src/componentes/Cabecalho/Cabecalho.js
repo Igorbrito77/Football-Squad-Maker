@@ -3,6 +3,10 @@ import './Cabecalho.css';
 export const Cabecalho = (props) => {
 
     return (
-        <h1>SQUAD BUILDER</h1>
+        <div className='cabecalho'>
+            <header>
+                <h1>SQUAD MAKER</h1>
+            </header>
+        </div>
     )
 }
