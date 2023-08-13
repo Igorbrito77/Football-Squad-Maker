@@ -12,25 +12,25 @@ export const PaginaMontagem = () =>{
             id: 1,
             nome: 'Messi',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 2,
             nome: 'C.Ronaldo',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/cr7.png'
         },
         {
             id: 3,
             nome: 'Romário',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/pirlo.png'
         },
         {
             id: 4,
             nome: 'Maldini',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         }
     ];
 
@@ -39,25 +39,25 @@ export const PaginaMontagem = () =>{
             id: 1,
             nome: 'Messi',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 2,
             nome: 'C.Ronaldo',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 3,
             nome: 'Romário',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 4,
             nome: 'Maldini',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         }
     ];
 
@@ -66,25 +66,25 @@ export const PaginaMontagem = () =>{
             id: 1,
             nome: 'Messi',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 2,
             nome: 'C.Ronaldo',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 3,
             nome: 'Romário',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         },
         {
             id: 4,
             nome: 'Maldini',
             preco: 5,
-            imagem: '/imagens/messi_resized.webp'
+            imagem: '/imagens/messi.png'
         }
     ];
 
@@ -169,7 +169,7 @@ export const PaginaMontagem = () =>{
                     <tr>
 
                         <td>
-                            <img src='/imagens/10.png' alt="..."/>
+                            <img src='/imagens/4.png' alt="..."/>
                         </td>
 
                         {
@@ -187,7 +187,7 @@ export const PaginaMontagem = () =>{
                     
                     <tr>
                         <td>
-                                <img src='/imagens/10.png' alt="..."/>
+                                <img src='/imagens/4_1.png' alt="..."/>
                             </td>
 
                             {
