@@ -1,9 +1,13 @@
 const express = require('express')
-const app = express();
+const cors = require('cors');
 const knex = require('./config/conexao').knex
+
+const app = express();
+app.use(cors());
 
 
 app.use(express.static("."));
+
 
 app.get("/",  async (req,res)=>{
 

@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Cabecalho from '../Cabecalho';
 import {Link } from 'react-router-dom';
 import './PaginaMontagem.css';
+import api from '../../services/api';
 
 export const PaginaMontagem = () =>{
-
-    //const jogadores = ['Messi', 'C.Ronaldo', 'Romário', 'Neymar', 'Maldini'];
-
+/*
     const jogadores5 = [
         {
             id: 1,
@@ -32,14 +31,14 @@ export const PaginaMontagem = () =>{
             preco: 5,
             imagem: '/imagens/messi.png'
         }
-    ];
+    ];*/
 
     const jogadores4 = [
         {
             id: 1,
             nome: 'Messi',
             preco: 5,
-            imagem: '/imagens/messi.png'
+            imagem: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxxGHLJDuRIRKrZA316MGFsi_2i07bQSx55Q&usqp=CAU'
         },
         {
             id: 2,
@@ -88,7 +87,8 @@ export const PaginaMontagem = () =>{
         }
     ];
 
-    const [style, setStyle] = useState('botao-pressionado');
+    const [jogadores5, setJogadores5] = useState([]);
+
     const [botaoAtivo, ativarBotao] = useState('0');
     const [botaoAtivo2, ativarBotao2] = useState('0');
     const [botaoAtivo3, ativarBotao3] = useState('0');
@@ -99,9 +99,27 @@ export const PaginaMontagem = () =>{
     const [jogador3Id, setJogador3Id] = useState(0);
 
 
+
+    useEffect( () =>{
+        
+
+        api.get('jogador/5', {
+        }).then(response =>{     
+
+            alert('foiiii')
+
+            setJogadores5(response.data);         
+            console.log(response.data)      ;
+        });
+
+    }, []);
+
+
     function marcarBotao(num_linha, botao_id, jogador_id){
        // alert(id)
       // setStyle('botao-pressionado')
+
+      alert(jogador_id);
 
         if(num_linha ===1){
 
@@ -157,7 +175,7 @@ export const PaginaMontagem = () =>{
                                 <td  key= {jogador.id}>
                                    
                                     <button key={`1_${jogador.id}`} onClick={()=> marcarBotao(1, `1_${jogador.id}`, jogador.id)} style={{  backgroundColor : (botaoAtivo == `1_${jogador.id}`) ? 'red' : 'green'}}>
-                                        <img src={jogador.imagem} alt="..."/>
+                                        <img src={jogador.foto} alt="..."/>
                                     </button>
 
                                    
