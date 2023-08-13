@@ -1,10 +1,18 @@
+.montagem-squad-container{
+    width: 100%;
+    max-width: 1180px;
+    padding: 0 30px;
+    margin: 32px auto;
+    align-items: center;
+    display: block;
+
+}
+
 .montagem-squad-container h1{
-
-    font-size: 50px;
+    margin-top: 80px;
+    margin-bottom: 24px;
     color: green;
-    margin: 20px auto;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
+    text-align: center;
 }
 
 .tabela{
@@ -12,11 +20,24 @@
     max-width: 1180px;
     padding: 0 30px;
     margin: 20px auto;
+    /*border-spacing: 0px;*/
+    border: none; 
+    border-collapse: collapse;
+    display: block;
+    align-items: center;
+}
+
+.tabela td{
+    /*border: none;*/ 
 }
 
 .tabela tr{
-    list-style: none;
+    border: none; 
+
 }
+
+
+
 
 .tabela button {
     padding: 15px 25px;
