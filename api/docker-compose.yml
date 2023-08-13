@@ -1,0 +1,40 @@
+version: '3'
+services:
+  bd_vamo:
+    image: postgres:alpine
+    restart: always
+    container_name: banco_prod
+    environment: 
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    networks:
+      - production-network
+    ports:
+      - '5434:5434'
+    volumes:
+        - ./postgres-data:/var/lib/postgresql/data
+        # copy the sql script to create tables.  
+        # After the entrypoint calls initdb to create the default postgres user and database, it will run any *.sql files, run any executable *.sh scripts, and source any non-executable *.sh scripts found in that directory to do further initialization before starting the service.
+        - ./sql/create_tables.sql:/docker-entrypoint-initdb.d/create_tables.sql
+        # copy the sql script to fill tables
+        - ./sql/fill_tables.sql:/docker-entrypoint-initdb.d/fill_tables.sql
+
+
+  api:
+    build: 
+      dockerfile: ./Dockerfile
+      context: .
+    image: api_faculdade_prod
+    container_name: prod_faculdade
+    ports: 
+      - "8080:3000"
+    networks:
+      - production-network
+    depends_on:
+      - "bd_vamo"     
+
+  
+networks: 
+    production-network:
+        driver: bridge
+        external: false
