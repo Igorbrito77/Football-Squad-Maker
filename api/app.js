@@ -20,6 +20,25 @@ app.get("/",  async (req,res)=>{
     
 });
 
+
+app.get("/jogador/:valor",  async (req,res)=>{
+
+    try{
+        
+        const valor = req.params.valor;
+
+        const dados = await knex.select('*').from('public.jogador').where('valor', valor);
+        res.json(dados);
+    }   
+    catch(err){
+        console.log(err);
+        res.json(err)
+    }
+
+    
+});
+
+
 /*
 app.get("/novo",  async (req,res)=>{
 
