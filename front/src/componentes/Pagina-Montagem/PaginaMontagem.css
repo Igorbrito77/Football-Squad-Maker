@@ -3,8 +3,8 @@
     max-width: 1180px;
     padding: 0 30px;
     margin: 32px auto;
-    align-items: center;
     display: block;
+    align-items: center;
 
 }
 
@@ -17,14 +17,12 @@
 
 .tabela{
     width: 100%;
-    max-width: 1180px;
     padding: 0 30px;
     margin: 20px auto;
     /*border-spacing: 0px;*/
     border: none; 
     border-collapse: collapse;
-    display: block;
-    align-items: center;
+    
 }
 
 .tabela td{
@@ -36,11 +34,19 @@
 
 }
 
+.img-jogador{
+    width: 300px;
+    height: 300px;
+}
 
+.img-valor{
+    width: 200px;
+    height: 200px;
+}
 
 
 .tabela button {
-    padding: 15px 25px;
+    padding: 5px 5px;
     font-size: 24px;
     text-align: center;
     cursor: pointer;

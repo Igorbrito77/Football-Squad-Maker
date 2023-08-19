@@ -146,7 +146,7 @@ export const PaginaMontagem = () =>{
                     <tr>
                             
                         <td>
-                            <img src='/imagens/10.png' alt="..."/>
+                            <img src='/imagens/10.png' className= "img-valor" alt="..."/>
                         </td>
 
                         {
@@ -157,7 +157,7 @@ export const PaginaMontagem = () =>{
                                 <td  key= {jogador.id}>
                                    
                                     <button key={`1_${jogador.id}`} onClick={()=> marcarBotao(1, `1_${jogador.id}`, jogador.id)} style={{  backgroundColor : (botaoAtivo == `1_${jogador.id}`) ? 'red' : 'green'}}>
-                                        <img src={jogador.imagem} alt="..."/>
+                                        <img src={jogador.imagem} className="img-jogador" alt="..."/>
                                     </button>
 
                                    
@@ -169,7 +169,7 @@ export const PaginaMontagem = () =>{
                     <tr>
 
                         <td>
-                            <img src='/imagens/4.png' alt="..."/>
+                            <img src='/imagens/4.png' className= "img-valor" alt="..."/>
                         </td>
 
                         {
@@ -177,7 +177,7 @@ export const PaginaMontagem = () =>{
 
                                 <td  key= {jogador.id}>
                                    <button key={`2_${jogador.id}`} onClick={()=> marcarBotao(2, `2_${jogador.id}`, jogador.id)} style={{  backgroundColor : (botaoAtivo2 == `2_${jogador.id}`) ? 'red' : 'green'}}>
-                                        <img src={jogador.imagem} alt="..."/>
+                                        <img src={jogador.imagem} className="img-jogador" alt="..."/>
                                     </button>
 
                                 </td>
@@ -187,7 +187,7 @@ export const PaginaMontagem = () =>{
                     
                     <tr>
                         <td>
-                                <img src='/imagens/4_1.png' alt="..."/>
+                                <img src='/imagens/4_1.png' className= "img-valor" alt="..."/>
                             </td>
 
                             {
@@ -195,7 +195,7 @@ export const PaginaMontagem = () =>{
 
                                     <td  key= {jogador.id}>
                                         <button key={`3_${jogador.id}`} onClick={()=> marcarBotao(3, `3_${jogador.id}`, jogador.id)} style={{  backgroundColor : (botaoAtivo3 == `3_${jogador.id}`) ? 'red' : 'green'}}>
-                                            <img src={jogador.imagem} alt="..."/>
+                                            <img src={jogador.imagem} className="img-jogador" alt="..."/>
                                         </button>
 
                                     </td>
