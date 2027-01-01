@@ -1,0 +1,51 @@
+.squads {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.squads li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding: 16px;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  background-color: var(--papel);
+}
+
+.squads li:hover {
+  border-color: var(--tinta);
+}
+
+.squads a {
+  color: var(--tinta);
+  font-family: var(--titulo);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* O cartão inteiro leva ao squad. */
+.squads a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.squads-total {
+  font-family: var(--titulo);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.squads p {
+  grid-column: 1 / -1;
+  color: var(--tinta-suave);
+}

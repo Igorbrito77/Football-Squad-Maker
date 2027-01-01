@@ -1,7 +1,16 @@
+import { Link, NavLink } from 'react-router';
 import './Cabecalho.css';
 
 export const Cabecalho = () => (
   <header className="cabecalho">
-    <p>SQUAD MAKER</p>
+    <Link className="marca" to="/">
+      Squad Maker
+    </Link>
+    <nav aria-label="Principal">
+      <NavLink to="/criar-squad">Montar</NavLink>
+      <NavLink to="/squads" end>
+        Squads montados
+      </NavLink>
+    </nav>
   </header>
 );

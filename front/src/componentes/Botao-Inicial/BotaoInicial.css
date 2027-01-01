@@ -1,15 +1,31 @@
 .botao {
   display: inline-block;
-  margin: 32px 16px 0;
-  padding: 32px;
-  border-radius: 10px;
-  background-color: #3d55e0;
-  color: #fff;
-  font-size: 18px;
+  padding: 12px 24px;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+  background-color: var(--amarelo);
+  color: var(--tinta);
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .botao:hover {
-  color: #95ffd4;
+  background-color: #ffc400;
+}
+
+.botao-secundario {
+  background-color: transparent;
+}
+
+.botao-secundario:hover {
+  background-color: var(--papel);
+}
+
+.botao:disabled {
+  border-color: var(--linha);
+  background-color: var(--linha);
+  color: var(--tinta-suave);
+  cursor: not-allowed;
 }

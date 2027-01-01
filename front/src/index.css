@@ -1,10 +1,74 @@
-body {
-  margin: 0;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+:root {
+  --tinta: #10241a;
+  --tinta-suave: #4b6055;
+  --fundo: #edf2ee;
+  --papel: #fff;
+  --linha: #c5d1c9;
+  --campo: #14643c;
+  --campo-claro: #1a7046;
+  --noite: #0c2f1e;
+  --amarelo: #ffd23f;
+  --erro: #a3211b;
+  --foco: #1546c4;
+  --titulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
-main {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0 auto;
-  padding: 0 16px 32px;
+}
+
+html {
+  /* Espaço do placar fixo, para ele não cobrir o que recebe o foco pelo teclado. */
+  scroll-padding: 190px 0 24px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fundo);
+  color: var(--tinta);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 800;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 48px);
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+h1:focus {
+  outline: none;
+}
+
+/* Texto só para leitor de tela. */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -1,12 +1,55 @@
 .cabecalho {
-  padding: 20px 30px;
-  background-color: black;
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 12px max(16px, calc((100% - 1080px) / 2 + 16px));
+  background-color: var(--noite);
 }
 
-.cabecalho p {
-  margin: 0;
-  font-size: clamp(28px, 8vw, 50px);
-  font-weight: 700;
-  color: #2fbf5b;
+.cabecalho a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.cabecalho a:focus-visible {
+  outline-color: var(--amarelo);
+}
+
+.cabecalho .marca {
+  color: var(--amarelo);
+  font-family: var(--titulo);
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cabecalho nav {
+  display: flex;
+  gap: 20px;
+}
+
+.cabecalho nav a {
+  padding: 8px 0;
+  border-bottom: 3px solid transparent;
+}
+
+.cabecalho nav a:hover,
+.cabecalho nav a[aria-current] {
+  border-color: var(--amarelo);
+}
+
+@media (width < 640px) {
+  .cabecalho {
+    column-gap: 16px;
+  }
+
+  .cabecalho .marca {
+    font-size: 24px;
+  }
+
+  .cabecalho nav {
+    gap: 16px;
+  }
 }

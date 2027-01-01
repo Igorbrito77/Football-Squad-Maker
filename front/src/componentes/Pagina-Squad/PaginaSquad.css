@@ -1,0 +1,75 @@
+.escalacao {
+  padding: 24px 16px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--campo) 0 60px,
+    var(--campo-claro) 60px 120px
+  );
+  color: #fff;
+}
+
+.escalacao ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.escalacao li {
+  display: flex;
+  flex: 1 1 120px;
+  flex-direction: column;
+  align-items: center;
+  max-width: 180px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.escalacao .camisa {
+  width: 96px;
+  height: 96px;
+}
+
+.escalacao-total {
+  margin-top: 24px;
+  font-family: var(--titulo);
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.escalacao-total strong {
+  color: var(--amarelo);
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.compartilhar label {
+  font-weight: 700;
+}
+
+.compartilhar-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+}
+
+.compartilhar input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--tinta-suave);
+  border-radius: 8px;
+  background-color: var(--papel);
+  color: var(--tinta);
+}
+
+.compartilhar p {
+  min-height: 1.5em;
+}

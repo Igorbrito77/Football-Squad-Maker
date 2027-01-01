@@ -1,0 +1,12 @@
+.aviso-erro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px;
+  border: 2px solid var(--erro);
+  border-radius: 10px;
+  background-color: var(--papel);
+  color: var(--erro);
+  font-weight: 600;
+}
