@@ -1,0 +1,54 @@
+.cartao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 30px 8px 12px;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  background-color: var(--papel);
+  color: var(--tinta);
+  text-align: center;
+  cursor: pointer;
+}
+
+.cartao:hover:enabled {
+  border-color: var(--tinta);
+}
+
+.cartao-nome {
+  margin-top: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cartao-preco {
+  color: var(--tinta-suave);
+}
+
+.cartao-situacao {
+  position: absolute;
+  top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cartao[aria-pressed='true'] {
+  border: 4px solid var(--campo);
+  padding: 28px 6px 10px;
+  background-color: #e0f1e6;
+}
+
+.cartao:disabled {
+  border-style: dashed;
+  background-color: transparent;
+  color: var(--tinta-suave);
+  cursor: not-allowed;
+}
+
+.cartao:disabled .camisa {
+  opacity: 0.35;
+}

@@ -1,0 +1,121 @@
+.placar {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 12px 20px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  /* Faixas do gramado. */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--campo) 0 60px,
+    var(--campo-claro) 60px 120px
+  );
+  box-shadow: 0 4px 16px rgb(16 36 26 / 30%);
+  color: #fff;
+}
+
+.placar-vagas {
+  display: grid;
+  flex: 1 1 380px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.placar-vagas li,
+.placar-vagas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.placar-vagas button {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.placar-vagas button:hover .placar-nome {
+  text-decoration: line-through;
+}
+
+.placar :focus-visible {
+  outline-color: var(--amarelo);
+}
+
+.placar-nome {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placar-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
+.placar-saldo {
+  font-family: var(--titulo);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.placar-saldo strong {
+  color: var(--amarelo);
+  font-size: 40px;
+  font-weight: 800;
+}
+
+@media (width < 640px) {
+  .placar {
+    padding: 8px;
+  }
+
+  .placar .camisa {
+    width: 44px;
+    height: 44px;
+  }
+
+  .placar-vagas {
+    flex-basis: 100%;
+  }
+
+  .placar-numeros {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .placar-saldo strong {
+    font-size: 26px;
+  }
+
+  .placar .botao {
+    padding: 6px 12px;
+  }
+}
+
+/* Celular deitado: fixo, o placar tomaria metade da tela. */
+@media (height < 500px) {
+  .placar {
+    position: static;
+  }
+}

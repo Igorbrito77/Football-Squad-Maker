@@ -1,80 +1,58 @@
-.montagem-squad-container{
-    width: 100%;
-    max-width: 1180px;
-    padding: 0 30px;
-    margin: 32px auto;
-    display: block;
-    align-items: center;
-
+.faixa-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  margin-bottom: 8px;
 }
 
-.montagem-squad-container h1{
-    margin-top: 80px;
-    margin-bottom: 24px;
-    color: green;
-    text-align: center;
+.faixa-titulo h2 {
+  font-size: 30px;
 }
 
-.tabela{
-    width: 100%;
-    padding: 0 30px;
-    margin: 20px auto;
-    /*border-spacing: 0px;*/
-    border: none; 
-    border-collapse: collapse;
-    
+.faixa-titulo p {
+  color: var(--tinta-suave);
 }
 
-.tabela td{
-    /*border: none;*/ 
+.faixa {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(132px, 45%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.tabela tr{
-    border: none; 
-
-}
-
-.img-jogador{
-    width: 300px;
-    height: 300px;
-}
-
-.img-valor{
-    width: 200px;
-    height: 200px;
-}
-
-
-.tabela button {
-    padding: 5px 5px;
-    font-size: 24px;
-    text-align: center;
-    cursor: pointer;
-    outline: none;
-    color: #fff;
-    background-color: #04AA6D;
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 9px #999;
+@media (width >= 768px) {
+  .faixa {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  
-.tabela button:hover {background-color: #3e8e41}
-  
-.tabela button:focus {
-    background-color: #0c520f;
-    box-shadow: 0 5px rgb(39, 31, 31);
-    transform: translateY(4px);
-  }
-
-
-.special{
-    background-color: aqua;
 }
 
-.botao-pressionado{
+.salvar {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 20px;
+  border: 2px solid var(--tinta);
+  border-radius: 10px;
+  background-color: var(--papel);
+}
 
-    background-color: red;
-    box-shadow: 0 5px rgb(39, 31, 31);
-    transform: translateY(4px);
-  }
-  
+.salvar label {
+  font-weight: 700;
+}
+
+.salvar-linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.salvar input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid var(--tinta-suave);
+  border-radius: 8px;
+}

@@ -1,0 +1,14 @@
+# Descreve o site publicado no Render. O passo a passo está no README.
+services:
+  - type: web
+    name: football-squad-maker
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: master
+    autoDeployTrigger: commit
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: DATABASE_URL
+        sync: false # preenchido só no painel do Render

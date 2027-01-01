@@ -1,0 +1,46 @@
+.camisa {
+  --cor: #f3f5f4;
+  --numero: var(--tinta);
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.camisa path {
+  fill: var(--cor);
+  stroke: var(--noite);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.camisa text {
+  fill: var(--numero);
+  font-family: var(--titulo);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.camisa-5 {
+  --cor: #ffd23f;
+}
+
+.camisa-4 {
+  --cor: #1f4fd8;
+  --numero: #fff;
+}
+
+.camisa-3 {
+  --cor: #c8322b;
+  --numero: #fff;
+}
+
+.camisa-2 {
+  --cor: #6b3fa0;
+  --numero: #fff;
+}
+
+.camisa-vaga path {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 5 4;
+}

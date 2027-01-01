@@ -1,16 +1,31 @@
-.botao{
-    background-color: #6278F7;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 18px;
-    padding: 32px;
-    border: none;
-    cursor: pointer;
-    color: #FFF;
-    margin: 32px 0;
+.botao {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+  background-color: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
 
+.botao:hover {
+  background-color: #ffc400;
+}
 
-.botao:hover{
-    color: #95FFD4;
+.botao-secundario {
+  background-color: transparent;
+}
+
+.botao-secundario:hover {
+  background-color: var(--papel);
+}
+
+.botao:disabled {
+  border-color: var(--linha);
+  background-color: var(--linha);
+  color: var(--tinta-suave);
+  cursor: not-allowed;
 }

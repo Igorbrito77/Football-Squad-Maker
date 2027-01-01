@@ -1,0 +1,81 @@
+name: football-squad-maker
+
+x-node: &node
+  image: node:24-slim
+  user: "1000:1000"
+  working_dir: /app
+  init: true
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: squad
+      POSTGRES_PASSWORD: squad # só para desenvolvimento: a porta abre apenas em 127.0.0.1
+      POSTGRES_DB: football_squad
+    ports:
+      - "127.0.0.1:${PORTA_DB:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck: &db-pronto
+      # Pelo endereço, e não pelo socket: durante a criação do banco, só o socket responde.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "squad", "-d", "football_squad"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Banco descartável dos testes, na memória. Só sobe pelo scripts/check.sh.
+  db-teste:
+    image: postgres:17-alpine
+    profiles: [teste]
+    environment:
+      POSTGRES_USER: squad
+      POSTGRES_PASSWORD: squad
+      POSTGRES_DB: football_squad
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      <<: *db-pronto
+      interval: 1s
+
+  api:
+    <<: *node
+    command: sh -c "[ -d node_modules ] || npm ci; exec npm run dev"
+    environment:
+      DATABASE_URL: postgres://squad:squad@db:5432/football_squad
+      DATABASE_URL_TESTE: postgres://squad:squad@db-teste:5432/football_squad
+      PORT: 3050
+    ports:
+      - "127.0.0.1:${PORTA_API:-3050}:3050"
+    volumes:
+      - ./api:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  front:
+    <<: *node
+    command: sh -c "[ -d node_modules ] || npm ci; exec npm run dev"
+    environment:
+      API_URL: http://api:3050
+    ports:
+      - "127.0.0.1:${PORTA_FRONT:-5173}:5173"
+    volumes:
+      - ./front:/app
+    depends_on:
+      - api
+
+  # Imagem de produção, para conferir antes de publicar: docker compose up -d --build site
+  site:
+    build: .
+    profiles: [site]
+    environment:
+      DATABASE_URL: postgres://squad:squad@db:5432/football_squad
+    ports:
+      - "127.0.0.1:${PORTA_SITE:-3051}:3050"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

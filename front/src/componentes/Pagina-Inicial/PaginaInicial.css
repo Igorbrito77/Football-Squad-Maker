@@ -1,0 +1,39 @@
+.inicio-campo {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: clamp(24px, 6vw, 56px) 8px;
+  border: 3px solid #fff;
+  border-radius: 10px;
+  /* Linha do meio e círculo central sobre as faixas do gramado. */
+  background:
+    linear-gradient(#fff, #fff) center / 3px 100% no-repeat,
+    radial-gradient(
+        circle,
+        transparent 0 78px,
+        #fff 79px 81px,
+        transparent 82px
+      )
+      center / 100% 100% no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--campo) 0 60px,
+      var(--campo-claro) 60px 120px
+    );
+}
+
+.inicio-campo .camisa {
+  width: clamp(44px, 13vw, 120px);
+  height: auto;
+}
+
+.inicio-texto {
+  max-width: 60ch;
+  font-size: 18px;
+}
+
+.inicio-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
