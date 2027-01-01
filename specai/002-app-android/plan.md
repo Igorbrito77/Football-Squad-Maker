@@ -58,7 +58,7 @@ Spec: `specai/002-app-android/spec.md`
 ## Riscos
 - **O Expo Go acompanha só a versão mais nova do Expo, e a 59 já está em teste.** Se ela sair no meio do trabalho, o Expo Go da
   loja pode deixar de abrir o app. Saída: instalar o da versão 58 por [expo.dev/go](https://expo.dev/go).
-- **Com `celular.sh` rodando, o site e o Metro ficam visíveis na rede Wi-Fi, sem senha.** O script avisa e fecha as portas ao sair.
+- **Com `celular.sh` rodando, o site e o Metro ficam visíveis na rede local, sem senha.** O script avisa e fecha as portas ao sair.
   Use em uma rede de confiança.
 - **A fase 4 depende de contas que só você pode criar.** Se elas demorarem, as fases 1 a 3 já deixam o app funcionando pelo Expo
   Go, e os prints do README podem ser adiantados.

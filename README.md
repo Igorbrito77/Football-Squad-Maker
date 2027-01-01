@@ -89,13 +89,13 @@ If a port is already in use, choose another one: `PORTA_FRONT=8080 docker compos
 
 ### On your phone
 
-Install [Expo Go](https://expo.dev/go) for SDK 58 on an Android phone, connect it to the same Wi-Fi network as your computer, and run:
+Install [Expo Go](https://expo.dev/go) for SDK 58 on an Android phone, connect it to the same network as your computer, and run:
 
 ```bash
 ./scripts/celular.sh
 ```
 
-Scan the QR code with Expo Go. While the script runs, the development website is visible on your network. Ctrl+C closes it. The script needs Linux.
+The phone uses Wi-Fi, and the computer can be on a cable, as long as both are on the same router. Scan the QR code with Expo Go. While the script runs, the development website is visible on your network. Ctrl+C closes it. The script needs Linux.
 
 ### Tests
 

@@ -122,7 +122,8 @@ app atual. A lista de squads continua lá, porque a chave de assinatura e o iden
 **Se algo não abrir:**
 
 - O Expo Go diz que o projeto é incompatível: instale o do SDK 58 por [expo.dev/go](https://expo.dev/go).
-- O QR code não conecta: confira se o celular está na mesma rede Wi-Fi. Se o computador tiver mais de uma rede, informe o IP:
+- O QR code não conecta: abra no navegador do celular o endereço que o script mostra. Se o site não aparecer, o celular não está na
+  mesma rede do computador, que pode usar cabo. Se o computador tiver mais de uma rede, informe o IP:
   `IP_NA_REDE=192.168.0.10 ./scripts/celular.sh`.
 
 ## O que mudou desde 2020

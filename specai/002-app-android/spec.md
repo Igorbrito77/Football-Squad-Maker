@@ -53,7 +53,7 @@ O app é instalado à mão, com um arquivo APK. Não vai para nenhuma loja.
 - **RN11 -** O app não pede nenhuma permissão à pessoa, como câmera, contatos ou localização.
 - **RN12 - QUANDO** uma versão nova é instalada por cima da anterior **ENTÃO** a lista de squads continua lá. Para isso, todo APK
   é assinado com a mesma chave, que **NUNCA** entra no repositório.
-- **RN13 -** No desenvolvimento, o app abre no celular pelo Expo Go, com o computador na mesma rede Wi-Fi. `docker compose up`
+- **RN13 -** No desenvolvimento, o app abre no celular pelo Expo Go, com o computador na mesma rede. `docker compose up`
   sozinho continua subindo só o que sobe hoje, com as portas fechadas para a rede. Abrir o acesso ao celular é um comando à
   parte.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Abre o app no celular, pelo Expo Go. O celular precisa estar na mesma rede Wi-Fi deste computador.
+# Abre o app no celular, pelo Expo Go. O celular precisa estar na mesma rede deste computador, que pode usar cabo.
 # Enquanto roda, o site de desenvolvimento e o Metro ficam visíveis nessa rede, sem senha. Ctrl+C fecha o acesso.
 # Uso: ./scripts/celular.sh
 # Se o IP encontrado estiver errado: IP_NA_REDE=192.168.0.10 ./scripts/celular.sh
@@ -25,5 +25,6 @@ trap ao_sair EXIT
 export IP_NA_REDE="$ip"
 docker compose up -d front
 echo "Site e app visíveis em $ip, só enquanto este script rodar. Use uma rede de confiança."
+echo "Para testar a conexão, abra http://$ip:${PORTA_FRONT:-5173} no navegador do celular: o site tem que aparecer."
 echo "Quando o QR code aparecer, leia com o Expo Go."
 docker compose run --rm --service-ports mobile

@@ -89,13 +89,13 @@ Se uma porta já estiver em uso, escolha outra: `PORTA_FRONT=8080 docker compose
 
 ### No celular
 
-Instale o [Expo Go](https://expo.dev/go) do SDK 58 em um celular Android, conecte-o à mesma rede Wi-Fi do computador e rode:
+Instale o [Expo Go](https://expo.dev/go) do SDK 58 em um celular Android, conecte-o à mesma rede do computador e rode:
 
 ```bash
 ./scripts/celular.sh
 ```
 
-Leia o QR code com o Expo Go. Enquanto o script roda, o site de desenvolvimento fica visível na sua rede. Ctrl+C fecha o acesso. O script precisa de Linux.
+O celular usa o Wi-Fi, e o computador pode estar no cabo, desde que os dois estejam no mesmo roteador. Leia o QR code com o Expo Go. Enquanto o script roda, o site de desenvolvimento fica visível na sua rede. Ctrl+C fecha o acesso. O script precisa de Linux.
 
 ### Testes
 
