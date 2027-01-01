@@ -80,7 +80,7 @@ Branch `feature/002-app-android`, a partir da `master`. Commit por fase, quando 
 - [x] Testes: a tela inicial leva à montagem.
 - [x] Conferir as portas: com `docker compose up`, nenhuma responde pelo IP da rede. (CA10)
 - [x] `./scripts/check.sh` verde
-- [ ] **Você:** instalar o Expo Go, abrir a tela inicial no celular e me dizer a versão do Android.
+- [x] **Você:** instalar o Expo Go e abrir a tela inicial no celular. Falta anotar a versão do Android.
 
 ### Fase 2: Montagem
 > Atende: RN01 a RN06
@@ -92,7 +92,7 @@ Branch `feature/002-app-android`, a partir da `master`. Commit por fase, quando 
 - [x] Testes: os do site para regra e montagem, mais dois: voltar durante o salvamento não troca de tela, e voltar depois de salvar
   não mostra a montagem.
 - [x] `./scripts/check.sh` verde
-- [ ] **Você:** montar e salvar no celular, com fonte normal e aumentada, teclado aberto, modo avião e TalkBack. (CA01,
+- [x] **Você:** montar e salvar no celular, com fonte normal e aumentada, teclado aberto, modo avião e TalkBack. (CA01,
   CA03, CA04, CA05)
 
 ### Fase 3: Squad e squads montados
@@ -102,7 +102,7 @@ Branch `feature/002-app-android`, a partir da `master`. Commit por fase, quando 
 - [x] `Pagina-Squads`, com a releitura da D6 e o texto "neste celular".
 - [x] Testes: os do site para as duas telas. O compartilhamento recebe o link certo, e o squad novo aparece ao voltar para a lista.
 - [x] `./scripts/check.sh` verde
-- [ ] **Você:** salvar e voltar, compartilhar um squad, e fechar e reabrir o app. (CA02, CA07)
+- [x] **Você:** salvar e voltar, compartilhar um squad, e fechar e reabrir o app. (CA02, CA07)
 
 ### Fase 4: Site no ar e APK
 > Atende: RN07, RN10, RN11, RN12
