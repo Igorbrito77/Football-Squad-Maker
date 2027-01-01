@@ -6,11 +6,11 @@ Um jogo em que você monta um squad de cinco jogadores com um orçamento de R$ 1
 
 <img src="docs/prints/montagem.webp" width="800" alt="Tela de montagem: dois jogadores escolhidos, saldo de R$ 3 e os jogadores de mais de R$ 1 bloqueados">
 
-É feito de um front em **React**, uma API em **Express** e um banco **PostgreSQL**, tudo em **TypeScript**.
+É feito de um front em **React**, um app Android em **React Native**, uma API em **Express** e um banco **PostgreSQL**, tudo em **TypeScript**.
 
-Comecei em agosto de 2023, enquanto estudava React, e parei antes de terminar a função principal. Terminei em janeiro de 2027 com o Claude Code, a partir de uma [spec escrita](specai/001-montar-squad/spec.md). Os primeiros commits continuam no histórico.
+Comecei em agosto de 2023, enquanto estudava React, e parei antes de terminar a função principal. Terminei em janeiro de 2027 com o Claude Code, a partir de uma [spec escrita](specai/001-montar-squad/spec.md). O app Android veio depois, [do mesmo jeito](specai/002-app-android/spec.md). Os primeiros commits continuam no histórico.
 
-**Neste README:** [O que dá para fazer](#o-que-dá-para-fazer) · [A regra do orçamento](#a-regra-do-orçamento) · [Como funciona](#como-funciona) · [Como rodar](#como-rodar) · [Como publicar](#como-publicar)
+**Neste README:** [O que dá para fazer](#o-que-dá-para-fazer) · [A regra do orçamento](#a-regra-do-orçamento) · [Como funciona](#como-funciona) · [O app Android](#o-app-android) · [Como rodar](#como-rodar) · [Como publicar](#como-publicar)
 
 ## O que dá para fazer
 
@@ -39,8 +39,10 @@ A tela aplica a regra para ajudar, mas quem decide é a API. Ela confere cada sq
 ```mermaid
 flowchart LR
     B["Navegador<br/>React"] -->|/api| A["API<br/>Express"]
+    M["Android<br/>React Native"] -->|/api| A
     A --> D[("PostgreSQL")]
     B -.- L["Códigos dos seus squads<br/>localStorage"]
+    M -.- S["Códigos dos seus squads<br/>SQLite"]
 ```
 
 | Rota | O que faz |
@@ -57,8 +59,19 @@ flowchart LR
 | Pasta | O que tem |
 |---|---|
 | [`front`](front) | Site: React, React Router e Vite |
+| [`mobile`](mobile) | App Android: React Native, Expo e Expo Router |
 | [`api`](api) | API: Express e Knex. O Node executa o TypeScript direto, sem etapa de build |
-| [`specai`](specai) | A spec, com as regras de negócio e os critérios de aceite |
+| [`specai`](specai) | As specs, com as regras de negócio e os critérios de aceite |
+
+## O app Android
+
+Ele tem as mesmas telas e regras do site e usa a mesma API. Muda o que é diferente em um celular:
+
+- **Compartilhar** abre as opções do Android, como o WhatsApp. O link abre o squad no site, então a outra pessoa não precisa do app.
+- **Voltar** também é diferente. A tela anterior continua viva por baixo da atual, então o app trata quem sai enquanto o squad está sendo salvo, e atualiza a lista de squads quando você volta para ela.
+- **Fonte do sistema aumentada** diminui o número de colunas, para os nomes não serem cortados.
+
+O app foi feito para portfólio e não está em nenhuma loja. O [`mobile/COMO-FUNCIONA.md`](mobile/COMO-FUNCIONA.md) explica como o código dele se organiza.
 
 ## Como rodar
 
@@ -74,13 +87,23 @@ Abra http://localhost:5173. A primeira subida instala os pacotes e cria o banco 
 
 Se uma porta já estiver em uso, escolha outra: `PORTA_FRONT=8080 docker compose up`. As outras são `PORTA_API` (3050) e `PORTA_DB` (5434).
 
+### No celular
+
+Instale o [Expo Go](https://expo.dev/go) do SDK 58 em um celular Android, conecte-o à mesma rede Wi-Fi do computador e rode:
+
+```bash
+./scripts/celular.sh
+```
+
+Leia o QR code com o Expo Go. Enquanto o script roda, o site de desenvolvimento fica visível na sua rede. Ctrl+C fecha o acesso. O script precisa de Linux.
+
 ### Testes
 
 ```bash
 ./scripts/check.sh
 ```
 
-Confere formatação, lint e tipos, compila o front e roda os testes. Os da API usam um PostgreSQL de verdade, em um contêiner temporário.
+Confere formatação, lint e tipos, compila o front e o app, e roda os testes. Os da API usam um PostgreSQL de verdade, em um contêiner temporário.
 
 ## Como publicar
 
