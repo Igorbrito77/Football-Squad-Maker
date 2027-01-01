@@ -1,80 +1,29 @@
-.montagem-squad-container{
-    width: 100%;
-    max-width: 1180px;
-    padding: 0 30px;
-    margin: 32px auto;
-    display: block;
-    align-items: center;
-
+.montagem {
+  max-width: 1180px;
 }
 
-.montagem-squad-container h1{
-    margin-top: 80px;
-    margin-bottom: 24px;
-    color: green;
-    text-align: center;
+.montagem .linha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.tabela{
-    width: 100%;
-    padding: 0 30px;
-    margin: 20px auto;
-    /*border-spacing: 0px;*/
-    border: none; 
-    border-collapse: collapse;
-    
+.montagem button {
+  padding: 16px;
+  border: 3px solid transparent;
+  border-radius: 15px;
+  background-color: #0b6b3a;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.tabela td{
-    /*border: none;*/ 
+.montagem button:hover {
+  background-color: #0c520f;
 }
 
-.tabela tr{
-    border: none; 
-
+.montagem button[aria-pressed='true'] {
+  border-color: #000;
+  background-color: #b3261e;
 }
-
-.img-jogador{
-    width: 300px;
-    height: 300px;
-}
-
-.img-valor{
-    width: 200px;
-    height: 200px;
-}
-
-
-.tabela button {
-    padding: 5px 5px;
-    font-size: 24px;
-    text-align: center;
-    cursor: pointer;
-    outline: none;
-    color: #fff;
-    background-color: #04AA6D;
-    border: none;
-    border-radius: 15px;
-    box-shadow: 0 9px #999;
-  }
-  
-.tabela button:hover {background-color: #3e8e41}
-  
-.tabela button:focus {
-    background-color: #0c520f;
-    box-shadow: 0 5px rgb(39, 31, 31);
-    transform: translateY(4px);
-  }
-
-
-.special{
-    background-color: aqua;
-}
-
-.botao-pressionado{
-
-    background-color: red;
-    box-shadow: 0 5px rgb(39, 31, 31);
-    transform: translateY(4px);
-  }
-  

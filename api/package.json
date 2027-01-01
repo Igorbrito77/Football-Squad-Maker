@@ -1,18 +1,29 @@
 {
-  "name": "api_docker",
+  "name": "football-squad-maker-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "API do Football Squad Maker",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node app.js"
+    "start": "node src/servidor.ts",
+    "dev": "node --watch src/servidor.ts",
+    "test": "vitest run",
+    "lint": "oxlint --deny-warnings src test",
+    "typecheck": "tsc",
+    "format": "prettier --write src test",
+    "format:check": "prettier --check src test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "express": "^4.17.1",
-    "knex": "^0.95.14",
-    "pg": "^8.7.1"
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.5",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

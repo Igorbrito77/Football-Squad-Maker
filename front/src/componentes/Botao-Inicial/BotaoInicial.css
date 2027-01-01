@@ -1,16 +1,15 @@
-.botao{
-    background-color: #6278F7;
-    border-radius: 10px;
-    font-weight: 700;
-    font-size: 18px;
-    padding: 32px;
-    border: none;
-    cursor: pointer;
-    color: #FFF;
-    margin: 32px 0;
+.botao {
+  display: inline-block;
+  margin: 32px 16px 0;
+  padding: 32px;
+  border-radius: 10px;
+  background-color: #3d55e0;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-
-.botao:hover{
-    color: #95FFD4;
+.botao:hover {
+  color: #95ffd4;
 }

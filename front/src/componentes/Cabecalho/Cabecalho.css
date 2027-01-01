@@ -1,28 +1,12 @@
-.cabecalho{
-    width: 100%;
-    /* max-width: 1180px; */
-    height: 100px;
-    padding: 0 30px;
-    margin: 32px auto;
-    /* border-radius: 4px; */
-    border: 1px solid #dcdce6;
-    background-color: black;
-
-    display: block;
-    /* align-items: center; */
-    /* justify-content: space-between; */
+.cabecalho {
+  padding: 20px 30px;
+  background-color: black;
+  text-align: center;
 }
 
-.cabecalho header{
-    display: flex;
-    align-items: center;
-}
-
-.cabecalho header h1{
-    height: 64px;
-    font-size: 50px;
-    color: green;
-    margin: 20px auto;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
+.cabecalho p {
+  margin: 0;
+  font-size: clamp(28px, 8vw, 50px);
+  font-weight: 700;
+  color: #2fbf5b;
 }
