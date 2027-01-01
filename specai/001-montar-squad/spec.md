@@ -106,7 +106,7 @@ O objetivo é terminar o jogo e colocá-lo em um endereço público, para que qu
 
   | Rota | O que faz |
   |---|---|
-  | `GET /api/jogadores` | Jogadores, orçamento e tamanho do squad. A tela não repete esses números no código |
+  | `GET /api/jogadores` | Jogadores, orçamento, tamanho do squad e do nome. A regra da tela usa esses números, sem repeti-los no código |
   | `POST /api/squads` | Confere a RN09, grava e devolve o código |
   | `GET /api/squads?codigos=a,b` | Squads dos códigos informados, no máximo 20. Ignora os que não existem |
   | `GET /api/squads/:codigo` | Um squad, ou 404 |
@@ -124,7 +124,7 @@ O objetivo é terminar o jogo e colocá-lo em um endereço público, para que qu
 - **Branch `integracao_front_api`:** não será juntado, porque a tela que ele muda será refeita. Continua no GitHub.
 
 ## Fases
-Cada fase termina com o `check.sh` verde e a sua revisão.
+Cada fase termina com o `check.sh` verde e a sua revisão. As fases 1 a 4 foram feitas em 01/01/2027. Falta a 5.
 
 1. **Base:** Vite, TypeScript, Docker, migrations, os 25 jogadores e a limpeza do que sai. (RN01)
 2. **API:** rotas, regra de orçamento e testes. (RN08, RN09, RN12 | CA05, CA06, CA08 na API)

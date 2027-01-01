@@ -129,6 +129,16 @@ describe('montagem', () => {
     expect(liberados()).toEqual([]);
   });
 
+  test('na última vaga, o limite é o saldo', async () => {
+    await abrirMontagem();
+    await escolher('J21', 'J22', 'J23', 'J11');
+
+    expect(liberados()).toEqual([3, 2, 1]);
+    expect(screen.getByRole('region', { name: 'R$ 4' })).toHaveTextContent(
+      'Bloqueados: o saldo é de R$ 3.',
+    );
+  });
+
   test('tira um jogador pela vaga', async () => {
     await abrirMontagem();
     await escolher('J51', 'J11');

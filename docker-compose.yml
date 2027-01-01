@@ -65,5 +65,17 @@ services:
     depends_on:
       - api
 
+  # Imagem de produção, para conferir antes de publicar: docker compose up -d --build site
+  site:
+    build: .
+    profiles: [site]
+    environment:
+      DATABASE_URL: postgres://squad:squad@db:5432/football_squad
+    ports:
+      - "127.0.0.1:${PORTA_SITE:-3051}:3050"
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db-data:

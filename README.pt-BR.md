@@ -1,0 +1,95 @@
+# ⚽ Football Squad Maker
+
+[English](README.md) · **Português**
+
+Um jogo em que você monta um squad de cinco jogadores com um orçamento de R$ 10. Os craques custam até R$ 5, então levar um deles significa completar o time com jogadores mais baratos. Você salva o squad e compartilha por um link, sem criar conta.
+
+<img src="docs/prints/montagem.webp" width="800" alt="Tela de montagem: dois jogadores escolhidos, saldo de R$ 3 e os jogadores de mais de R$ 1 bloqueados">
+
+É feito de um front em **React**, uma API em **Express** e um banco **PostgreSQL**, tudo em **TypeScript**.
+
+Comecei em agosto de 2023, enquanto estudava React, e parei antes de terminar a função principal. Terminei em janeiro de 2027 com o Claude Code, a partir de uma [spec escrita](specai/001-montar-squad/spec.md). Os primeiros commits continuam no histórico.
+
+**Neste README:** [O que dá para fazer](#o-que-dá-para-fazer) · [A regra do orçamento](#a-regra-do-orçamento) · [Como funciona](#como-funciona) · [Como rodar](#como-rodar) · [Como publicar](#como-publicar)
+
+## O que dá para fazer
+
+- **Montar um squad:** escolha 5 dos 25 jogadores. O saldo e os jogadores que ainda cabem nele mudam a cada escolha.
+- **Salvar e compartilhar:** cada squad ganha uma página própria, e quem tem o link consegue ver.
+- **Voltar aos seus squads:** o navegador lembra os últimos 20 que você salvou nele.
+
+| Um squad salvo | No celular |
+|---|---|
+| <img src="docs/prints/squad.webp" width="560" alt="Página de um squad salvo, com cinco camisas em um campo, o total de R$ 10 e o link para compartilhar"> | <img src="docs/prints/celular-montagem.webp" width="200" alt="Montagem no celular, com o saldo fixo no alto"> |
+
+## A regra do orçamento
+
+A regra óbvia, "não passar de R$ 10", deixa a pessoa presa: depois de R$ 9 em dois jogadores, o R$ 1 que sobra não preenche três vagas. Por isso, a tela sempre guarda R$ 1 para cada uma das outras vagas abertas:
+
+```
+preço máximo do próximo jogador = saldo − (vagas abertas − 1)
+```
+
+Depois de um craque de R$ 5, o saldo é de R$ 5 e há 4 vagas abertas, então o próximo pode custar até R$ 2. Com essa regra, sempre dá para completar o squad, e nenhum squad válido fica de fora: são 3.177.
+
+A tela aplica a regra para ajudar, mas quem decide é a API. Ela confere cada squad com os preços do banco e ignora qualquer preço enviado pelo navegador.
+
+## Como funciona
+
+```mermaid
+flowchart LR
+    B["Navegador<br/>React"] -->|/api| A["API<br/>Express"]
+    A --> D[("PostgreSQL")]
+    B -.- L["Códigos dos seus squads<br/>localStorage"]
+```
+
+| Rota | O que faz |
+|---|---|
+| `GET /api/jogadores` | Jogadores, orçamento, tamanho do squad e do nome |
+| `POST /api/squads` | Confere e salva um squad, e devolve o código dele |
+| `GET /api/squads/:codigo` | Um squad |
+| `GET /api/squads?codigos=a,b` | Os squads com esses códigos, no máximo 20 |
+
+- **Sem conta e sem lista pública.** Sem login, uma lista pública deixaria qualquer um publicar o que quisesse no site. Cada squad tem um código sorteado, e a API só devolve squads para quem tem o código.
+- **Limite por visitante.** Cada endereço IP pode salvar até 20 squads por hora.
+- **Sem fotos.** Os jogadores aparecem como camisas desenhadas. A cor e o número nas costas são o preço.
+
+| Pasta | O que tem |
+|---|---|
+| [`front`](front) | Site: React, React Router e Vite |
+| [`api`](api) | API: Express e Knex. O Node executa o TypeScript direto, sem etapa de build |
+| [`specai`](specai) | A spec, com as regras de negócio e os critérios de aceite |
+
+## Como rodar
+
+Você só precisa do [Docker](https://docs.docker.com/get-docker/).
+
+```bash
+git clone https://github.com/Igorbrito77/Football-Squad-Maker.git
+cd Football-Squad-Maker
+docker compose up
+```
+
+Abra http://localhost:5173. A primeira subida instala os pacotes e cria o banco com os 25 jogadores.
+
+Se uma porta já estiver em uso, escolha outra: `PORTA_FRONT=8080 docker compose up`. As outras são `PORTA_API` (3050) e `PORTA_DB` (5434).
+
+### Testes
+
+```bash
+./scripts/check.sh
+```
+
+Confere formatação, lint e tipos, compila o front e roda os testes. Os da API usam um PostgreSQL de verdade, em um contêiner temporário.
+
+## Como publicar
+
+Em produção, uma única imagem entrega o site e a API no mesmo endereço. Para testar na sua máquina, rode `docker compose up --build site` e abra http://localhost:3051.
+
+Para publicar de graça, com o [Render](https://render.com) para o site e o [Neon](https://neon.com) para o banco:
+
+1. No Neon, crie um projeto na região **AWS US East (N. Virginia)** e copie o endereço de conexão **sem** o agrupador (*connection pooling*). Troque `sslmode=require` por `sslmode=verify-full`.
+2. No Render, escolha **New > Blueprint** e selecione a sua cópia deste repositório. O Render lê o [`render.yaml`](render.yaml).
+3. Preencha `DATABASE_URL` com o endereço do passo 1. As tabelas e os jogadores são criados na primeira subida.
+
+A partir daí, cada envio para a `master` publica uma versão nova. No plano gratuito, o site dorme depois de 15 minutos sem visitas, e a visita seguinte leva cerca de um minuto para abrir.

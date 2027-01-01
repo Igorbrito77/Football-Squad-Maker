@@ -46,7 +46,7 @@ const Montagem = ({
   const valores = [...new Set(jogadores.map(({ valor }) => valor))];
   const maximo = Math.min(maximoDaProxima(saldo, vagas), Math.max(...valores));
 
-  const nomeCurto = nome.trim().length < limites.minimo;
+  const nomeCurto = [...nome.trim()].length < limites.minimo;
   const faltas = [
     vagas > 0 && `escolher ${vagas} ${vagas === 1 ? 'jogador' : 'jogadores'}`,
     nomeCurto &&
@@ -95,9 +95,10 @@ const Montagem = ({
             <h2 id={`preco-${valor}`}>R$ {valor}</h2>
             {valor > maximo && (
               <p>
-                {vagas > 0
-                  ? `Bloqueados: o próximo pode custar até R$ ${maximo}, para sobrar R$ 1 por vaga.`
-                  : 'Squad completo: tire alguém para trocar.'}
+                {vagas > 1 &&
+                  `Bloqueados: o próximo pode custar até R$ ${maximo}, para sobrar R$ 1 por vaga.`}
+                {vagas === 1 && `Bloqueados: o saldo é de R$ ${saldo}.`}
+                {vagas === 0 && 'Squad completo: tire alguém para trocar.'}
               </p>
             )}
           </div>

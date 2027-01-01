@@ -8,13 +8,14 @@
     "start": "node src/servidor.ts",
     "dev": "node --watch src/servidor.ts",
     "test": "vitest run",
-    "lint": "oxlint --deny-warnings src test",
+    "lint": "oxlint --deny-warnings src test vitest.config.ts",
     "typecheck": "tsc",
-    "format": "prettier --write src test",
-    "format:check": "prettier --check src test"
+    "format": "prettier --write src test vitest.config.ts",
+    "format:check": "prettier --check src test vitest.config.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "knex": "^3.3.0",
     "pg": "^8.23.1"
   },

@@ -1,5 +1,7 @@
 import express, { type ErrorRequestHandler } from 'express';
 import type { Knex } from 'knex';
+import { entregarFront } from './front.ts';
+import { limitarSquads } from './limite.ts';
 import {
   conferirSquad,
   ORCAMENTO,
@@ -27,7 +29,16 @@ const tratarErro: ErrorRequestHandler = (erro, _req, res, next) => {
   res.status(500).json({ mensagem: 'Erro inesperado. Tente de novo.' });
 };
 
-export function criarApp(banco: Knex) {
+interface Opcoes {
+  /** Pasta do front compilado. Sem ela, só a API responde. */
+  pastaDoFront?: string;
+  noRender?: boolean;
+}
+
+export function criarApp(
+  banco: Knex,
+  { pastaDoFront, noRender = false }: Opcoes = {},
+) {
   const app = express();
   app.disable('x-powered-by');
 
@@ -40,10 +51,15 @@ export function criarApp(banco: Knex) {
     });
   });
 
-  app.post('/api/squads', express.json({ limit: '10kb' }), async (req, res) => {
-    const squad = conferirSquad(req.body, await listarJogadores(banco));
-    res.status(201).json({ codigo: await salvarSquad(banco, squad) });
-  });
+  app.post(
+    '/api/squads',
+    limitarSquads({ noRender }),
+    express.json({ limit: '10kb' }),
+    async (req, res) => {
+      const squad = conferirSquad(req.body, await listarJogadores(banco));
+      res.status(201).json({ codigo: await salvarSquad(banco, squad) });
+    },
+  );
 
   // Só devolve squads de quem já tem o código: não existe lista pública (RN12).
   app.get('/api/squads', async (req, res) => {
@@ -70,6 +86,8 @@ export function criarApp(banco: Knex) {
   app.use('/api', (_req, res) => {
     res.status(404).json({ mensagem: 'Rota não encontrada.' });
   });
+
+  if (pastaDoFront) app.use(entregarFront(pastaDoFront));
 
   app.use(tratarErro);
 
