@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Squad Maker",
+    "slug": "football-squad-maker",
+    "version": "1.0.0",
+    "scheme": "squadmaker",
+    "platforms": ["android"],
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#edf2ee",
+    "icon": "./assets/icone.png",
+    "android": {
+      "package": "io.github.igorbrito77.squadmaker",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icone-camisa.png",
+        "backgroundColor": "#0c2f1e"
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0c2f1e",
+          "image": "./assets/icone-camisa.png",
+          "imageWidth": 200
+        }
+      ]
+    ]
+  }
+}

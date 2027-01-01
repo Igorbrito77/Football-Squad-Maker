@@ -1,0 +1,11 @@
+# O que o Expo gera
+.expo/
+expo-env.d.ts
+android/
+ios/
+
+# Instaladores e chaves de assinatura
+*.apk
+*.aab
+*.keystore
+*.jks

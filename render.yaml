@@ -7,6 +7,9 @@ services:
     region: virginia
     branch: master
     autoDeployTrigger: commit
+    buildFilter:
+      ignoredPaths: # mudança só no app não publica o site de novo
+        - mobile/**
     envVars:
       - key: PORT
         value: "10000"

@@ -6,11 +6,11 @@ A game where you build a five-player football squad with a budget of R$ 10. Star
 
 <img src="docs/prints/montagem.webp" width="800" alt="Squad building screen: two players chosen, R$ 3 left, and the players who cost more than R$ 1 blocked">
 
-It is made of a **React** front end, an **Express** API and a **PostgreSQL** database, all in **TypeScript**. The screens are in Portuguese.
+It is made of a **React** front end, a **React Native** app for Android, an **Express** API and a **PostgreSQL** database, all in **TypeScript**. The screens are in Portuguese.
 
-I started it in August 2023, while studying React, and stopped before the main feature was done. I finished it in January 2027 with Claude Code, working from a [written spec](specai/001-montar-squad/spec.md) (in Portuguese). The first commits are still in the history.
+I started it in August 2023, while studying React, and stopped before the main feature was done. I finished it in January 2027 with Claude Code, working from a [written spec](specai/001-montar-squad/spec.md) (in Portuguese). The Android app came next, [the same way](specai/002-app-android/spec.md). The first commits are still in the history.
 
-**In this README:** [What you can do](#what-you-can-do) · [The budget rule](#the-budget-rule) · [How it works](#how-it-works) · [Running the project](#running-the-project) · [Publishing](#publishing)
+**In this README:** [What you can do](#what-you-can-do) · [The budget rule](#the-budget-rule) · [How it works](#how-it-works) · [The Android app](#the-android-app) · [Running the project](#running-the-project) · [Publishing](#publishing)
 
 ## What you can do
 
@@ -39,8 +39,10 @@ The screen applies the rule to help, but the API has the final say. It checks ev
 ```mermaid
 flowchart LR
     B["Browser<br/>React"] -->|/api| A["API<br/>Express"]
+    M["Android<br/>React Native"] -->|/api| A
     A --> D[("PostgreSQL")]
     B -.- L["Codes of your squads<br/>localStorage"]
+    M -.- S["Codes of your squads<br/>SQLite"]
 ```
 
 | Route | What it does |
@@ -57,8 +59,19 @@ flowchart LR
 | Folder | What it has |
 |---|---|
 | [`front`](front) | Website: React, React Router and Vite |
+| [`mobile`](mobile) | Android app: React Native, Expo and Expo Router |
 | [`api`](api) | API: Express and Knex. Node runs the TypeScript directly, with no build step |
-| [`specai`](specai) | The spec, with the business rules and acceptance criteria |
+| [`specai`](specai) | The specs, with the business rules and acceptance criteria |
+
+## The Android app
+
+It has the same screens and rules as the website, and uses the same API. What changes is what a phone does differently:
+
+- **Sharing** opens the Android options, such as WhatsApp. The link opens the squad on the website, so the other person doesn't need the app.
+- **Going back** is different too. The previous screen stays alive under the current one, so the app handles someone who leaves while a squad is being saved, and updates the squad list when you return to it.
+- **Larger system fonts** reduce the number of columns, so names are not cut off.
+
+The app is made for portfolio purposes and is not on any store. [`mobile/COMO-FUNCIONA.md`](mobile/COMO-FUNCIONA.md) (in Portuguese) explains how its code is organized.
 
 ## Running the project
 
@@ -74,13 +87,23 @@ Open http://localhost:5173. The first start installs the packages and creates th
 
 If a port is already in use, choose another one: `PORTA_FRONT=8080 docker compose up`. The others are `PORTA_API` (3050) and `PORTA_DB` (5434).
 
+### On your phone
+
+Install [Expo Go](https://expo.dev/go) for SDK 58 on an Android phone, connect it to the same network as your computer, and run:
+
+```bash
+./scripts/celular.sh
+```
+
+The phone uses Wi-Fi, and the computer can be on a cable, as long as both are on the same router. Scan the QR code with Expo Go. While the script runs, the development website is visible on your network. Ctrl+C closes it. The script needs Linux.
+
 ### Tests
 
 ```bash
 ./scripts/check.sh
 ```
 
-It checks formatting, lint and types, builds the front end and runs the tests. The API tests use a real PostgreSQL, in a temporary container.
+It checks formatting, lint and types, builds the front end and the app, and runs the tests. The API tests use a real PostgreSQL, in a temporary container.
 
 ## Publishing
 
