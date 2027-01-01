@@ -1,0 +1,12 @@
+{
+  "cli": { "version": ">=28.0.0", "appVersionSource": "local" },
+  "build": {
+    "apk": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_SITE_URL": "https://football-squad-maker.onrender.com"
+      }
+    }
+  }
+}
